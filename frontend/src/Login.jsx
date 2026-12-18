@@ -153,23 +153,16 @@ export default function Login() {
   const togglePasswordVisibility = (form) =>
     setShowPassword((prev) => ({ ...prev, [form]: !prev[form] }));
 
-  const goTo = (path) => () => navigate(path);
-  const goToContact = () => navigate("/about-us#connect-section");
-
   return (
     <div className="flo-root">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
       {/* NAV — Login's own navbar; global NavBar is suppressed on /login via App.jsx */}
       <nav className="flo-nav" role="navigation" aria-label="Site navigation">
-        <button className="flo-nav-btn" onClick={goTo("/about-us")}>
-          <i className="fas fa-info-circle" aria-hidden="true"></i>
-          <span>About Us</span>
-        </button>
-        <button className="flo-nav-btn" onClick={goToContact}>
+        <a className="flo-nav-btn" href="mailto:flopass333@gmail.com">
           <i className="fas fa-envelope" aria-hidden="true"></i>
           <span>Contact Us</span>
-        </button>
+        </a>
       </nav>
 
       {/* TOAST */}
